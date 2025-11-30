@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Detalles - PelixPlus</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        /* --- ESTILOS PARA LA NUEVA SECCIÓN DE DESCARGAS --- */
+        .download-links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Espacio entre botones */
+            margin-top: 20px;
+        }
+
+        .download-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #2c3e50; /* Un azul oscuro y elegante */
+            color: #ecf0f1;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border-left: 5px solid #3498db; /* Un acento de color */
+        }
+
+        .download-button:hover {
+            background-color: #34495e;
+            transform: translateY(-2px); /* Efecto de elevación */
+            color: #fff;
+        }
+
+        .download-button .download-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .download-button .download-title {
+            font-size: 1.1em;
+        }
+
+        .download-button .download-meta {
+            font-size: 0.8em;
+            color: #bdc3c7;
+            margin-top: 4px;
+        }
+
+        .download-button .download-icon {
+            font-size: 1.5em;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor principal con fondo dinámico -->
+    <div class="detail-backdrop" id="detail-backdrop">
+        <div class="container">
+            <!-- BOTÓN DE REGRESAR -->
+            <a href="index.html" class="back-to-home-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m12 19l-7-7 7-7"/></svg>
+                <span>Volver al inicio</span>
+            </a>
+
+            <!-- Grid principal que divide póster e información -->
+            <div class="detail-grid-container">
+                <!-- Columna Izquierda: Póster -->
+                <div class="detail-poster-wrapper">
+                    <img id="detail-poster-img" src="" alt="Póster de la película" class="detail-poster-img">
+                </div>
+
+                <!-- Columna Derecha: Información -->
+                <div class="detail-info-wrapper">
+                    <div class="detail-title-row">
+                        <h2 id="detail-title" class="detail-info-title">Cargando...</h2>
+                        <!-- BOTÓN DE REPORTE AÑADIDO AQUÍ -->
+                        <button id="detail-favorite-btn" class="favorite-btn" title="Añadir a Favoritos">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <button id="report-button" class="report-button" title="Reportar contenido no funcional">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                        </button>
+                    </div>
+                    <div id="detail-meta" class="detail-info-meta">
+                        <!-- Metadatos (año, calificación, etc.) se insertarán aquí -->
+                    </div>
+                    
+                    <div class="detail-info-section">
+                        <h3 class="detail-section-title">Géneros</h3>
+                        <div id="detail-genres" class="genres-pills">
+                            <!-- Géneros se insertarán aquí -->
+                        </div>
+                    </div>
+
+                    <div class="detail-info-section">
+                        <h3 class="detail-section-title">Sinopsis</h3>
+                        <p id="detail-description" class="detail-info-description">Cargando descripción...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido secundario con sistema de pestañas -->
+    <main class="container detail-main-body">
+        <div class="detail-tabs-container">
+            <!-- Pestañas de Navegación -->
+            <div class="detail-tabs">
+                <button class="detail-tab-button active" data-tab="player-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    <span>Ver Online</span>
+                </button>
+                <button class="detail-tab-button" data-tab="cast-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <span>Reparto</span>
+                </button>
+                <button class="detail-tab-button" data-tab="recommendations-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                    <span>Te podría gustar</span>
+                </button>
+                <button class="detail-tab-button" data-tab="download-tab" style="display: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>Descargar</span>
+                </button>
+            </div>
+
+            <!-- Contenido de las Pestañas -->
+            <div class="detail-tab-content active" id="player-tab">
+                <section class="detail-player-section">
+                    <div class="player-controls">
+                        <div class="source-buttons" id="detail-source-buttons">
+                            <!-- Botones de fuente (idioma/calidad) -->
+                        </div>
+                        <button id="theater-mode-btn" class="theater-mode-btn" title="Activar Modo Cine">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm4.5 1a.5.5 0 0 0-.5.5v1.5a.5.5 0 0 0 1 0V4a.5.5 0 0 0-.5-.5zM3 8a.5.5 0 0 0 0 1h1.5a.5.5 0 0 0 0-1H3zm1.5 3.5a.5.5 0 0 0-.5.5v1.5a.5.5 0 0 0 1 0V12a.5.5 0 0 0-.5-.5zM8 3a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 1 0v-9A.5.5 0 0 0 8 3zm4.5 0a.5.5 0 0 0-.5.5v1.5a.5.5 0 0 0 1 0V4a.5.5 0 0 0-.5-.5zM11 8a.5.5 0 0 0 0 1h1.5a.5.5 0 0 0 0-1H11zm1.5 3.5a.5.5 0 0 0-.5.5v1.5a.5.5 0 0 0 1 0V12a.5.5 0 0 0-.5-.5z"/></svg>
+                            <span>Modo Cine</span>
+                        </button>
+                    </div>
+                    <div id="detail-seasons-container" class="seasons-container" style="display: none;">
+                        <!-- Temporadas y episodios para series -->
+                    </div>
+                    <div class="detail-poster-container" id="detail-poster-container">
+                        <!-- El reproductor de video/iframe se insertará aquí -->
+                    </div>
+                    <!-- NUEVO: Controles de calidad para el modo cine -->
+                    <div id="theater-quality-controls" class="theater-quality-controls" style="display: none;">
+                        <button class="quality-settings-btn" title="Ajustes de Calidad">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        </button>
+                        <div class="quality-menu">
+                            <div class="quality-menu-header">Calidad de Video</div>
+                            <!-- Las opciones de calidad se insertarán aquí -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="detail-tab-content" id="cast-tab">
+                <section id="detail-cast-section" class="detail-cast-section">
+                     <div id="detail-cast" class="cast-grid">
+                        <!-- El reparto se insertará aquí -->
+                     </div>
+                </section>
+            </div>
+
+            <div class="detail-tab-content" id="recommendations-tab">
+                <section class="recommendations-container">
+                    <div class="recommendations-carrusel">
+                        <button class="rec-flecha izquierda" aria-label="Anterior"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                        <div class="recommendations-grid" id="recommendations-grid">
+                            <!-- Recomendaciones se insertarán aquí -->
+                        </div>
+                        <button class="rec-flecha derecha" aria-label="Siguiente"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- NUEVO: Contenido de la Pestaña de Descarga -->
+            <div class="detail-tab-content" id="download-tab">
+                <section class="detail-download-section">
+                    <h3 class="detail-section-title">Opciones de Descarga</h3>
+                    <p>Selecciona una opción para descargar. Si un enlace no funciona, por favor intenta con otro.</p>
+                    <div id="download-links-container" class="download-links-container">
+                        <!-- Los enlaces de descarga (ej: Descarga 1, Descarga 2) se insertarán aquí dinámicamente -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>    
+
+    <!--
+      IMPORTANTE:
+      Asegúrate de tener un archivo 'peliculas.js' que defina la variable 'peliculas'.
+      Tu archivo 'detalle.js' depende de él para funcionar.
+    -->
+    <script src="peliculas.js"></script>
+    <script src="detalle.js"></script>
+
+    <footer class="footer">
+        <p>&copy; 2025 pelixplus. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
